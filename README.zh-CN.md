@@ -3,7 +3,7 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Recipes](https://img.shields.io/badge/recipes-14-informational)](data/recipes.yaml)
+[![Recipes](https://img.shields.io/badge/recipes-17-informational)](data/recipes.yaml)
 
 > 只收「**开放且可复现**」的大模型训练配方：数据配比、训练配置、代码与算力预算——而不是榜单名次。
 >
@@ -61,11 +61,14 @@
 | Apertus 1.0 / 1.5 | Swiss AI（ETH Zurich + EPFL） · 2025-09 | 8B,70B | 15T,19T,17T | 权重✓ 语料✓ 代码✓ 配置✓ ckpt✓ | R4 | [论文](https://arxiv.org/pdf/2509.14233) · [代码](https://github.com/swiss-ai) · [权重](https://huggingface.co/swiss-ai) |
 | Marin 8B / 32B / 535B-A23B | Stanford CRFM · 2025-07 | 8B,32B,535B（激活 23B） | 18.75T | 权重✓ 语料△ 代码✓ 配置✓ ckpt✓ | R4 | [论文](https://marin.readthedocs.io/en/latest/reports/marin-8b-retro/) · [代码](https://github.com/marin-community/marin) · [权重](https://huggingface.co/marin-community) |
 | MAP-Neo | M-A-P · 2024-05 | 7B | 4.5T | 权重✓ 语料✓ 代码✓ 配置✓ ckpt✓ | R4 | [论文](https://arxiv.org/abs/2405.19327) · [代码](https://github.com/multimodal-art-projection/MAP-NEO) · [权重](https://huggingface.co/m-a-p) |
+| Prelude 9B | OpenEuroLLM · 2026-12 | 9B | 9.79T | 权重✓ 语料△ 代码✓ 配置✓ ckpt✓ | R3 | [论文](https://openeurollm.eu/blog/prelude-announcement) · [代码](https://github.com/OpenEuroLLM/oellm-autoexp) · [权重](https://huggingface.co/openeurollm/prelude-base) |
+| Olmicro 275M–2.7B | Ai2 · 2026-11 | 275M,450M,810M,1.4B,2.7B | 423B–5.07T,5.27T | 权重✓ 语料△ 代码✓ 配置✓ ckpt✓ | R3 | [论文](https://allenai.org/papers/olmicro) · [代码](https://github.com/allenai/olmicro) · [权重](https://huggingface.co/allenai/olmicro-2.7b-base) |
 | SmolLM3 | Hugging Face · 2025-07 | 3B | 11.2T | 权重✓ 语料✓ 代码✓ 配置✓ ckpt✓ | R3 | [论文](https://huggingface.co/HuggingFaceTB/SmolLM3-3B) · [代码](https://github.com/huggingface/smollm) · [权重](https://huggingface.co/HuggingFaceTB) |
 | MiniMind | 独立开发者（jingyaogong） · 2024-07 | 64M,198M（激活 64M） | 未披露 | 权重△ 语料△ 代码✓ 配置✓ ckpt△ | R3 | [代码](https://github.com/jingyaogong/minimind) |
 | Pythia | EleutherAI · 2023-04 | 70M,160M,410M,1B,1.4B,2.8B,6.9B,12B | 300B | 权重✓ 语料✓ 代码✓ 配置✓ ckpt✓ | R3 | [论文](https://arxiv.org/abs/2304.01373) · [代码](https://github.com/EleutherAI/pythia) · [权重](https://huggingface.co/EleutherAI) |
 | Nex N3-266B-Base | 上海创智学院（SII） · 2026-12 | 265.4B（激活 13.8B） | 15.4T,15.8T | 权重? 语料? 代码? 配置△ ckpt✗ | R2 | [代码](https://github.com/sii-nex/Nex-N3-266B-Base) |
 | DCLM-7B | DataComp-LM · 2024-06 | 7B | 2.6T | 权重✓ 语料✓ 代码✓ 配置✓ ckpt✗ | R2 | [论文](https://arxiv.org/abs/2406.11794) · [代码](https://github.com/mlfoundations/dclm) · [权重](https://huggingface.co/mlfoundations) |
+
 
 
 
@@ -79,7 +82,9 @@
 |---|---|---|---|---|---|---|
 | INTELLECT-3 | Prime Intellect · 2025-11 | GLM-4.5-Air-Base → 106B（激活 12B） | SFT → RL | 权重✓ 微调数据✓ RL环境✓ 配置✓ ckpt△ | R3 | [论文](https://arxiv.org/pdf/2512.16144) · [代码](https://github.com/PrimeIntellect-ai/prime-rl) · [权重](https://huggingface.co/PrimeIntellect) |
 | Tülu 3 | Ai2 · 2024-11 | Llama 3.1 Base → 8B,70B,405B | SFT → DPO → RLVR | 权重✓ 微调数据✓ RL环境△ 配置✓ ckpt△ | R3 | [论文](https://arxiv.org/abs/2411.15124) · [代码](https://github.com/allenai/open-instruct) · [权重](https://huggingface.co/allenai) |
+| MolmoWeb 2 | Ai2 · 2026-12 | Qwen3.5 → 4B,9B,27B | SFT → GRPO | 权重✓ 微调数据✓ RL环境△ 配置? ckpt△ | R2 | [论文](https://allenai.org/papers/molmoweb2) · [代码](https://github.com/allenai/molmoweb) · [权重](https://huggingface.co/allenai/molmoweb2_27B) |
 | Rufus-Air | Amazon · 2026-09 | GLM-4.5-Air-Base → 106B（激活 12B） | SFT → 推理 RL → 代码 RL → IF RL → 通用 Agent → 代码 Agent → 搜索 Agent → RLHF | 权重? 微调数据△ RL环境△ 配置✓ ckpt✗ | R1 | [论文](https://arxiv.org/abs/2609.29421v1) |
+
 
 
 

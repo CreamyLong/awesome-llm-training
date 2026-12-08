@@ -458,3 +458,101 @@
     repo: https://github.com/allenai/open-instruct
     hf: https://huggingface.co/allenai
   note: 首个把后训练数据（SFT 混合、偏好对）与 RLVR 配方一起开的工作，open-instruct 至今是后训练默认框架之一。
+
+- id: olmicro
+  name: Olmicro 275M–2.7B
+  org: Ai2
+  date: 2026-11
+  type: [pretrain]
+  base: from_scratch
+  params: 275M,450M,810M,1.4B,2.7B
+  tokens: 423B–5.07T,5.27T
+  tokens_en: 423B–5.07T (+200B mid/long-ctx)
+  context: 64K
+  stages: [pretrain, midtrain, longctx]
+  openness:
+    weights: full
+    pretrain_corpus: partial
+    posttrain_data: none
+    code: full
+    configs: full
+    logs: none
+    checkpoints: full
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: ODC-BY-1.0
+    code: Apache-2.0
+  compute: "275M：1×8×B300 约 1 天；2.7B：16×8×B300 约 1 周"
+  grade: R3
+  links:
+    paper: https://allenai.org/papers/olmicro
+    repo: https://github.com/allenai/olmicro
+    hf: https://huggingface.co/allenai/olmicro-2.7b-base
+  note: 1707 个每 1000 步 ckpt 含优化器状态与数据顺序；长上下文语料仍在补齐，810M/1.4B 中期数据有 0.18% 不一致。
+
+- id: prelude-9b
+  name: Prelude 9B
+  org: OpenEuroLLM
+  org_en: OpenEuroLLM consortium
+  date: 2026-12
+  type: [pretrain]
+  base: from_scratch
+  params: 9B
+  tokens: 9.79T
+  context: 256K
+  stages: [pretrain, anneal, longctx]
+  openness:
+    weights: full
+    pretrain_corpus: partial
+    posttrain_data: none
+    code: full
+    configs: full
+    logs: full
+    checkpoints: full
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: 逐数据集（DCLM / Nemotron-CC / FinePDFs / HPLT 3.0 等）
+    code: Apache-2.0
+  compute: "Leonardo（CINECA）1,024×GPU，约 10T token；时长未披露"
+  grade: R3
+  links:
+    paper: https://openeurollm.eu/blog/prelude-announcement
+    repo: https://github.com/OpenEuroLLM/oellm-autoexp
+    hf: https://huggingface.co/openeurollm/prelude-base
+  note: 36 层 Qwen3 架构、自训 256K 分词器；500+ ckpt 与 W&B 日志全开；退火数据仍在打包，instruct 未发。
+
+- id: molmoweb-2
+  name: MolmoWeb 2
+  org: Ai2
+  date: 2026-12
+  type: [posttrain, rl]
+  base: Qwen3.5
+  params: 4B,9B,27B
+  tokens: 未披露
+  context: 未披露
+  stages: [sft, grpo]
+  openness:
+    weights: full
+    pretrain_corpus: none
+    posttrain_data: full
+    code: full
+    configs: unclear
+    logs: none
+    checkpoints: partial
+    rl_envs: partial
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: Apache-2.0
+    code: Apache-2.0
+  compute: "32×GB300，约 83 小时（SFT 38h + 5h，异步 GRPO 40h）"
+  grade: R2
+  links:
+    paper: https://allenai.org/papers/molmoweb2
+    repo: https://github.com/allenai/molmoweb
+    hf: https://huggingface.co/allenai/molmoweb2_27B
+  note: 两段 SFT + 真实网站异步 GRPO；约 1% 拒答样本即把拒答率从 61.9% 拉到 95.5%，RL 后未回退。
