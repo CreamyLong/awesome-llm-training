@@ -1,0 +1,460 @@
+# 唯一事实来源：所有条目在此维护，README 的表格由本文件生成。
+# 字段与取值说明见 CONTRIBUTING.md。
+
+- id: olmo-3
+  name: OLMo 3 / 3.1
+  org: Ai2
+  date: 2025-11
+  type: [pretrain, posttrain, rl]
+  base: from_scratch
+  params: 7B,32B
+  tokens: 5.93T,5.50T
+  context: 65K
+  stages: [pretrain, midtrain, longctx, sft, dpo, rlvr]
+  openness:
+    weights: full
+    pretrain_corpus: full
+    posttrain_data: full
+    code: full
+    configs: full
+    logs: full
+    checkpoints: full
+    rl_envs: partial
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: ODC-BY-1.0
+    code: Apache-2.0
+  compute: "未披露（论文给了 FLOPs）"
+  grade: R4
+  links:
+    paper: https://arxiv.org/pdf/2512.13961v1.pdf
+    repo: https://github.com/allenai/OLMo-core
+    hf: https://huggingface.co/allenai
+  note: 全流程参考实现：Dolma 3 语料 9T 池、Dolci 后训练、DOLCI RL-Zero、每阶段中间 checkpoint 与日志。
+
+- id: marin
+  name: Marin 8B / 32B / 535B-A23B
+  org: Stanford CRFM
+  date: 2025-07
+  type: [pretrain, posttrain]
+  base: from_scratch
+  params: 8B,32B,535B
+  active_params: 23B
+  tokens: 18.75T
+  context: 未披露
+  stages: [pretrain, midtrain, sft]
+  openness:
+    weights: full
+    pretrain_corpus: partial
+    posttrain_data: partial
+    code: full
+    configs: full
+    logs: full
+    checkpoints: full
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: 遵循各来源许可
+    code: Apache-2.0
+  compute: "535B-A23B：11×GB200 NVL72，约 3 个月，约 2.7e24 FLOPs"
+  grade: R4
+  links:
+    paper: https://marin.readthedocs.io/en/latest/reports/marin-8b-retro/
+    repo: https://github.com/marin-community/marin
+    hf: https://huggingface.co/marin-community
+  note: 唯一把训练过程"直播"的项目：每个实验一个 GitHub issue，含失败与中途改动；JAX/Levanter 可确定性复现。
+
+- id: k2-horizon
+  name: K2-Horizon
+  org: LLM360
+  date: 2026-11
+  type: [pretrain, posttrain, rl]
+  base: from_scratch
+  params: 0.9B,3.7B,7B,32B,36B-A4B,375B-A23B
+  active_params: 4B,23B
+  tokens: 22T
+  context: 未披露
+  stages: [pretrain, midtrain, sft, rl]
+  openness:
+    weights: full
+    pretrain_corpus: full
+    posttrain_data: partial
+    code: full
+    configs: full
+    logs: full
+    checkpoints: full
+    rl_envs: partial
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: "Apache-2.0（TxT360-v2 为 CC-BY-4.0）"
+    code: Apache-2.0
+  compute: 未披露
+  grade: R4
+  links:
+    paper: https://arxiv.org/pdf/2611.21003
+    repo: https://github.com/LLM360
+    hf: https://huggingface.co/LLM360
+  note: 连"造数据的管线"一起开源；22T 语料中约 10T 为合成，四款模型共用同一配比，便于做 scaling 对照。
+
+- id: apertus
+  name: Apertus 1.0 / 1.5
+  org: Swiss AI（ETH Zurich + EPFL）
+  date: 2025-09
+  type: [pretrain, posttrain, rl]
+  base: from_scratch
+  params: 8B,70B
+  tokens: 15T,19T,17T
+  context: 262K
+  stages: [pretrain, longctx, sft, rlvr, dpo]
+  openness:
+    weights: full
+    pretrain_corpus: full
+    posttrain_data: full
+    code: full
+    configs: full
+    logs: partial
+    checkpoints: full
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: 逐数据集标注
+    code: Apache-2.0
+  compute: "Alps（CSCS）超算，具体卡数未披露"
+  grade: R4
+  links:
+    paper: https://arxiv.org/pdf/2509.14233
+    repo: https://github.com/swiss-ai
+    hf: https://huggingface.co/swiss-ai
+  note: 合规维度标杆：只用公开可得数据、追溯遵守 robots.txt、排除限制性许可，Goldfish 目标抑制逐字记忆。
+
+- id: nemotron-3
+  name: Nemotron 3 Nano / Super / Ultra
+  org: NVIDIA
+  date: 2025-12
+  type: [pretrain, posttrain, rl]
+  base: from_scratch
+  params: 30B,120B,550B
+  active_params: 3B,12B,55B
+  tokens: 20T,25T
+  context: 1M
+  stages: [pretrain, longctx, sft, rlvr, swe_rl, rlhf, mopd]
+  openness:
+    weights: full
+    pretrain_corpus: partial
+    posttrain_data: partial
+    code: full
+    configs: full
+    logs: none
+    checkpoints: partial
+    rl_envs: full
+    eval: partial
+  license:
+    weights: OpenMDW-1.1
+    data: 宽松许可（逐集合标注）
+    code: Apache-2.0
+  compute: "未披露（NVFP4 原生预训练，Blackwell 优化）"
+  grade: R4
+  links:
+    paper: https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf
+    repo: https://github.com/NVIDIA-NeMo/Nemotron
+    hf: https://huggingface.co/nvidia
+  note: 数据是 major portions（37 个 RL 数据集仅放约 10–15 个），但 RL 环境与软件栈（NeMo-RL/Gym）全给，是"环境开放"的代表。
+
+- id: map-neo
+  name: MAP-Neo
+  org: M-A-P
+  date: 2024-05
+  type: [pretrain, posttrain]
+  base: from_scratch
+  params: 7B
+  tokens: 4.5T
+  context: 未披露
+  stages: [pretrain, sft, dpo]
+  openness:
+    weights: full
+    pretrain_corpus: full
+    posttrain_data: full
+    code: full
+    configs: full
+    logs: partial
+    checkpoints: full
+    rl_envs: none
+    eval: partial
+  license:
+    weights: Apache-2.0
+    data: "随 Matrix Data Pile 发布，逐来源许可"
+    code: Apache-2.0
+  compute: 未披露
+  grade: R4
+  links:
+    paper: https://arxiv.org/abs/2405.19327
+    repo: https://github.com/multimodal-art-projection/MAP-NEO
+    hf: https://huggingface.co/m-a-p
+  note: 中文语境最早的"真开源"双语基座；含数据清洗管线与 NEO Scaling Law，适合做中文数据配方对照。
+
+- id: nex-n3
+  name: Nex N3-266B-Base
+  org: 上海创智学院（SII）
+  org_en: Shanghai Innovation Institute (SII)
+  date: 2026-12
+  type: [pretrain]
+  base: from_scratch
+  params: 265.4B
+  active_params: 13.8B
+  tokens: 15.4T,15.8T
+  context: 1M
+  stages: [pretrain, anneal]
+  openness:
+    weights: unclear
+    pretrain_corpus: unclear
+    posttrain_data: unclear
+    code: unclear
+    configs: partial
+    logs: none
+    checkpoints: none
+    rl_envs: none
+    eval: partial
+  license:
+    weights: 待确认
+    data: 待确认
+    code: 待确认
+  compute: 未披露
+  grade: R2
+  links:
+    paper: ""
+    repo: https://github.com/sii-nex/Nex-N3-266B-Base
+    hf: ""
+  note: 2026-12-02 发模型卡与训练计划，权重/语料/技术报告当时标注 coming soon；官方 265.4B/13.8B 与媒体 266B/13B、15.4T+0.4T 与 15.8T 口径不一致，需按仓库实际文件复核后再升级等级。
+
+- id: smollm3
+  name: SmolLM3
+  org: Hugging Face
+  date: 2025-07
+  type: [pretrain, posttrain]
+  base: from_scratch
+  params: 3B
+  tokens: 11.2T
+  context: 128K
+  stages: [pretrain, midtrain, sft, apo]
+  openness:
+    weights: full
+    pretrain_corpus: full
+    posttrain_data: partial
+    code: full
+    configs: full
+    logs: partial
+    checkpoints: full
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: 各上游许可
+    code: Apache-2.0
+  compute: "384×H100，nanotron"
+  grade: R3
+  links:
+    paper: https://huggingface.co/HuggingFaceTB/SmolLM3-3B
+    repo: https://github.com/huggingface/smollm
+    hf: https://huggingface.co/HuggingFaceTB
+  note: 3B 规模最便宜的全流程复现路径：公开三阶段数据配比、nanotron 配置、中间 checkpoint；后训练用 APO 而非 DPO。
+
+- id: pythia
+  name: Pythia
+  org: EleutherAI
+  date: 2023-04
+  type: [pretrain]
+  base: from_scratch
+  params: 70M,160M,410M,1B,1.4B,2.8B,6.9B,12B
+  tokens: 300B
+  context: 2K
+  stages: [pretrain]
+  openness:
+    weights: full
+    pretrain_corpus: full
+    posttrain_data: none
+    code: full
+    configs: full
+    logs: full
+    checkpoints: full
+    rl_envs: none
+    eval: partial
+  license:
+    weights: Apache-2.0
+    data: Pile 各来源许可
+    code: Apache-2.0
+  compute: 未披露
+  grade: R3
+  links:
+    paper: https://arxiv.org/abs/2304.01373
+    repo: https://github.com/EleutherAI/pythia
+    hf: https://huggingface.co/EleutherAI
+  note: 154 个 checkpoint 的预训练动力学研究底座；没有现代后训练，别拿它当"全流程"样本。
+
+- id: dclm-7b
+  name: DCLM-7B
+  org: DataComp-LM
+  date: 2024-06
+  type: [pretrain, data]
+  base: from_scratch
+  params: 7B
+  tokens: 2.6T
+  context: 2K
+  stages: [pretrain]
+  openness:
+    weights: full
+    pretrain_corpus: full
+    posttrain_data: none
+    code: full
+    configs: full
+    logs: none
+    checkpoints: none
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apple Sample Code License
+    data: CC-BY-4.0（DCLM-Baseline）
+    code: MIT
+  compute: "未披露；训练用 H100"
+  grade: R2
+  links:
+    paper: https://arxiv.org/abs/2406.11794
+    repo: https://github.com/mlfoundations/dclm
+    hf: https://huggingface.co/mlfoundations
+  note: 240T 池 + 模型式过滤配方 + 53 项评测，适合做"数据侧"受控实验；权重许可非标准开源，商用前先读条款。
+
+- id: intellect-3
+  name: INTELLECT-3
+  org: Prime Intellect
+  date: 2025-11
+  type: [posttrain, rl]
+  base: GLM-4.5-Air-Base
+  params: 106B
+  active_params: 12B
+  tokens: 未披露
+  context: 未披露
+  stages: [sft, rl]
+  openness:
+    weights: full
+    pretrain_corpus: none
+    posttrain_data: full
+    code: full
+    configs: full
+    logs: partial
+    checkpoints: partial
+    rl_envs: full
+    eval: full
+  license:
+    weights: 随基座（MIT/Apache 系）
+    data: 逐环境标注
+    code: Apache-2.0
+  compute: "512×H200，约 2 个月"
+  grade: R3
+  links:
+    paper: https://arxiv.org/pdf/2512.16144
+    repo: https://github.com/PrimeIntellect-ai/prime-rl
+    hf: https://huggingface.co/PrimeIntellect
+  note: RL 环境最全的一份：prime-rl + verifiers + Environments Hub 全部公开，可当 Agent RL 的参考实现。
+
+- id: rufus-air
+  name: Rufus-Air
+  org: Amazon
+  date: 2026-09
+  type: [posttrain, rl]
+  base: GLM-4.5-Air-Base
+  params: 106B
+  active_params: 12B
+  tokens: "SFT 9M 样本 / 27B loss token"
+  context: 128K
+  stages: [sft, reasoning_rl, coding_rl, if_rl, general_agent, coding_agent, search_agent, rlhf]
+  openness:
+    weights: unclear
+    pretrain_corpus: none
+    posttrain_data: partial
+    code: none
+    configs: full
+    logs: none
+    checkpoints: none
+    rl_envs: partial
+    eval: partial
+  license:
+    weights: 未声明
+    data: 各上游公开数据集许可
+    code: 未声明
+  compute: "SFT 64 节点；RL 8–32 节点；沙箱约 1 万美元/月；搜索按调用计费"
+  grade: R1
+  links:
+    paper: https://arxiv.org/abs/2609.29421v1
+    repo: ""
+    hf: ""
+  note: 八阶段串行，最有价值的是"按奖励可靠性排序"与难度过滤两条原则；权重与官方代码均未见，社区有两个非官方实现（rufus-air-playground、rufus-lab）。
+
+- id: minimind
+  name: MiniMind
+  org: 独立开发者（jingyaogong）
+  org_en: Independent (jingyaogong)
+  date: 2024-07
+  type: [pretrain, posttrain, rl]
+  base: from_scratch
+  params: 64M,198M
+  active_params: 64M
+  tokens: 未披露
+  tokens_en: undisclosed
+  context: 32K
+  stages: [pretrain, sft, lora, dpo, ppo, grpo, cispo, agentic_rl, distill]
+  openness:
+    weights: partial
+    pretrain_corpus: partial
+    posttrain_data: full
+    code: full
+    configs: full
+    logs: partial
+    checkpoints: partial
+    rl_envs: partial
+    eval: partial
+  license:
+    weights: Apache-2.0
+    data: Apache-2.0
+    code: Apache-2.0
+  compute: "单卡 3090：SFT 1 epoch ≈ 2 小时，租金约 3 元；预训练时长未给精确值"
+  grade: R3
+  links:
+    paper: ""
+    repo: https://github.com/jingyaogong/minimind
+    hf: ""
+  note: 教学向全链路：tokenizer 训练到 Pretrain/SFT/LoRA/DPO/PPO/GRPO/CISPO/Agentic RL/蒸馏全部原生 PyTorch 实现，单卡可跑通；但无技术报告、权重非全阶段长期维护、预训练语料是整理后的 jsonl 而非原始清洗管线。
+
+- id: tulu-3
+  name: Tülu 3
+  org: Ai2
+  date: 2024-11
+  type: [posttrain, rl]
+  base: Llama 3.1 Base
+  params: 8B,70B,405B
+  tokens: 未披露
+  context: 未披露
+  stages: [sft, dpo, rlvr]
+  openness:
+    weights: full
+    pretrain_corpus: none
+    posttrain_data: full
+    code: full
+    configs: full
+    logs: partial
+    checkpoints: partial
+    rl_envs: partial
+    eval: full
+  license:
+    weights: 随 Llama 许可
+    data: ODC-BY-1.0
+    code: Apache-2.0
+  compute: 未披露
+  grade: R3
+  links:
+    paper: https://arxiv.org/abs/2411.15124
+    repo: https://github.com/allenai/open-instruct
+    hf: https://huggingface.co/allenai
+  note: 首个把后训练数据（SFT 混合、偏好对）与 RLVR 配方一起开的工作，open-instruct 至今是后训练默认框架之一。
