@@ -3,7 +3,7 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Recipes](https://img.shields.io/badge/recipes-17-informational)](data/recipes.yaml)
+[![Recipes](https://img.shields.io/badge/recipes-18-informational)](data/recipes.yaml)
 
 > 只收「**开放且可复现**」的大模型训练配方：数据配比、训练配置、代码与算力预算——而不是榜单名次。
 >
@@ -74,16 +74,23 @@
 
 
 
+
+
+
 ## 后训练与 RL
 
 覆盖 ⑥ SFT → 偏好优化 → RLVR → Agent RL。基座可以是别人的（GLM-4.5-Air、Qwen3.5），但**阶段设计、数据、奖励与环境**必须公开。
 
 | 名称 | 机构 / 时间 | 规模 | 阶段 | 开放项 | 等级 | 论文 / 代码 |
 |---|---|---|---|---|---|---|
+| FM-Pochi-32B | Fields Model Initiative · 2026-12 | allenai/Olmo-3.1-32B-Think → 32B | SFT → 蒸馏 → OPD | 权重✓ 微调数据△ RL环境✗ 配置✓ ckpt✓ | R3 | [论文](https://arxiv.org/abs/2612.17241) · [代码](https://github.com/fieldsmodelorg/AIMO-Proof-Pilot) · [权重](https://huggingface.co/fieldsmodelorg/FM-Pochi-32B-IMO26) |
 | INTELLECT-3 | Prime Intellect · 2025-11 | GLM-4.5-Air-Base → 106B（激活 12B） | SFT → RL | 权重✓ 微调数据✓ RL环境✓ 配置✓ ckpt△ | R3 | [论文](https://arxiv.org/pdf/2512.16144) · [代码](https://github.com/PrimeIntellect-ai/prime-rl) · [权重](https://huggingface.co/PrimeIntellect) |
 | Tülu 3 | Ai2 · 2024-11 | Llama 3.1 Base → 8B,70B,405B | SFT → DPO → RLVR | 权重✓ 微调数据✓ RL环境△ 配置✓ ckpt△ | R3 | [论文](https://arxiv.org/abs/2411.15124) · [代码](https://github.com/allenai/open-instruct) · [权重](https://huggingface.co/allenai) |
 | MolmoWeb 2 | Ai2 · 2026-12 | Qwen3.5 → 4B,9B,27B | SFT → GRPO | 权重✓ 微调数据✓ RL环境△ 配置? ckpt△ | R2 | [论文](https://allenai.org/papers/molmoweb2) · [代码](https://github.com/allenai/molmoweb) · [权重](https://huggingface.co/allenai/molmoweb2_27B) |
 | Rufus-Air | Amazon · 2026-09 | GLM-4.5-Air-Base → 106B（激活 12B） | SFT → 推理 RL → 代码 RL → IF RL → 通用 Agent → 代码 Agent → 搜索 Agent → RLHF | 权重? 微调数据△ RL环境△ 配置✓ ckpt✗ | R1 | [论文](https://arxiv.org/abs/2609.29421v1) |
+
+
+
 
 
 
@@ -98,7 +105,7 @@
 |---|---|---|
 | ② 清洗・去重 | dolma / datatrove / NeMo Curator / Data-Juicer / duplodocus / datamap-rs | dolma 与 datatrove 是事实标准 |
 | ③ 配比・合成 | Data Designer（NVIDIA）/ Cosmopedia（HF）/ DCLM-Baseline | 配比脚本通常随模型仓一起放 |
-| ④ 训练引擎 | Megatron-LM / torchtitan / nanotron / Levanter / GPT-NeoX / open_lm / MaxText / MindSpeed | 选引擎先看卡：NVIDIA / 昇腾 / TPU |
+| ④ 训练引擎 | Megatron-LM / torchtitan / nanotron / Levanter / GPT-NeoX / open_lm / MaxText / MindSpeed | 选引擎先看卡：NVIDIA / 昇腾 / TPU；torchtitan 新增 816B-A42B MoE recipe |
 | ⑤ 中期训练 | 无通用工具，只有配方 | OLMo 的 Dolmino、Nemotron 的两阶段 curriculum |
 | ⑥ 后训练 | open-instruct / TRL / verl / OpenRLHF / NeMo-RL / prime-rl + verifiers / slime | Agent RL 还需要沙箱（E2B、Harbor） |
 | ⑦ 评测 | lm-evaluation-harness / lighteval / OLMES / OpenCompass | harness 版本必须写进配方 |
