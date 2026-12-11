@@ -556,3 +556,37 @@
     repo: https://github.com/allenai/molmoweb
     hf: https://huggingface.co/allenai/molmoweb2_27B
   note: 两段 SFT + 真实网站异步 GRPO；约 1% 拒答样本即把拒答率从 61.9% 拉到 95.5%，RL 后未回退。
+
+- id: fm-pochi-32b
+  name: FM-Pochi-32B
+  org: Fields Model Initiative
+  org_en: Fields Model Initiative
+  date: 2026-12
+  type: [posttrain]
+  base: allenai/Olmo-3.1-32B-Think
+  params: 32B
+  tokens: SFT 22.3B（packed）+ 蒸馏/OPD
+  tokens_en: 22.3B SFT + distill/OPD
+  context: 256K
+  stages: [sft, distill, opd]
+  openness:
+    weights: full
+    pretrain_corpus: none
+    posttrain_data: partial
+    code: full
+    configs: full
+    logs: none
+    checkpoints: full
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: 公开镜像，逐集未标注
+    code: 未声明
+  compute: "SFT/蒸馏未披露；OPD v2 用 64×B200（8 节点×8 卡）"
+  grade: R3
+  links:
+    paper: https://arxiv.org/abs/2612.17241
+    repo: https://github.com/fieldsmodelorg/AIMO-Proof-Pilot
+    hf: https://huggingface.co/fieldsmodelorg/FM-Pochi-32B-IMO26
+  note: 换 DeepSeek 分词器并加 attention sink，未打补丁直接加载会算错；OPD 异步只能统计复现。

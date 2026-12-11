@@ -64,7 +64,7 @@ STAGE_LABELS = {
         "if_rl": "IF RL", "general_agent": "通用 Agent",
         "coding_agent": "代码 Agent", "search_agent": "搜索 Agent",
         "lora": "LoRA", "ppo": "PPO", "grpo": "GRPO", "cispo": "CISPO",
-        "agentic_rl": "Agentic RL", "distill": "蒸馏", "tool_use": "Tool Use",
+        "agentic_rl": "Agentic RL", "distill": "蒸馏", "opd": "OPD", "tool_use": "Tool Use",
     },
     "en": {
         "pretrain": "Pretrain", "midtrain": "Midtrain", "longctx": "Long-context",
@@ -74,7 +74,7 @@ STAGE_LABELS = {
         "if_rl": "IF RL", "general_agent": "General Agent",
         "coding_agent": "Coding Agent", "search_agent": "Search Agent",
         "lora": "LoRA", "ppo": "PPO", "grpo": "GRPO", "cispo": "CISPO",
-        "agentic_rl": "Agentic RL", "distill": "Distill", "tool_use": "Tool Use",
+        "agentic_rl": "Agentic RL", "distill": "Distill", "opd": "OPD", "tool_use": "Tool Use",
     },
 }
 
