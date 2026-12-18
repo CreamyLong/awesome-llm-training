@@ -65,6 +65,7 @@ STAGE_LABELS = {
         "coding_agent": "代码 Agent", "search_agent": "搜索 Agent",
         "lora": "LoRA", "ppo": "PPO", "grpo": "GRPO", "cispo": "CISPO",
         "agentic_rl": "Agentic RL", "distill": "蒸馏", "opd": "OPD", "tool_use": "Tool Use",
+        "compress": "压缩", "rft": "RFT",
     },
     "en": {
         "pretrain": "Pretrain", "midtrain": "Midtrain", "longctx": "Long-context",
@@ -75,6 +76,7 @@ STAGE_LABELS = {
         "coding_agent": "Coding Agent", "search_agent": "Search Agent",
         "lora": "LoRA", "ppo": "PPO", "grpo": "GRPO", "cispo": "CISPO",
         "agentic_rl": "Agentic RL", "distill": "Distill", "opd": "OPD", "tool_use": "Tool Use",
+        "compress": "Compress", "rft": "RFT",
     },
 }
 
@@ -219,7 +221,7 @@ def splice_section(text, heading, key, body):
     last = end
     while last - 1 > first and not lines[last - 1].strip():
         last -= 1
-    new = body.rstrip("\n").split("\n") + [""]
+    new = body.rstrip("\n").split("\n")
     return "\n".join(lines[:first] + new + lines[last:])
 
 
