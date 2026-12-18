@@ -14,7 +14,7 @@
 
 
 
-![Recipes](https://img.shields.io/badge/recipes-18-informational)
+![Recipes](https://img.shields.io/badge/recipes-20-informational)
 
 > **Open and reproducible**
 >
@@ -109,9 +109,11 @@ Covers SFT → preference optimization → RLVR → agentic RL. The base model m
 | Name | Org / Date | Scale | Stages | Openness | Grade | Paper / Code |
 |---|---|---|---|---|---|---|
 | FM-Pochi-32B | Fields Model Initiative · 2026-12 | allenai/Olmo-3.1-32B-Think → 32B | SFT → Distill → OPD | weights✓ post-train data△ RL envs✗ configs✓ ckpt✓ | R3 | [paper](https://arxiv.org/abs/2612.17241) · [code](https://github.com/fieldsmodelorg/AIMO-Proof-Pilot) · [weights](https://huggingface.co/fieldsmodelorg/FM-Pochi-32B-IMO26) |
+| SmolSwarm-9B | Hugging Face · 2026-12 | Qwen/Qwen3.5-9B → 9B | Distill | weights✓ post-train data✓ RL envs✗ configs✓ ckpt✗ | R3 | [paper](https://huggingface.co/blog/smolswarm) · [code](https://github.com/huggingface/smol-swarm) · [weights](https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B) |
 | INTELLECT-3 | Prime Intellect · 2025-11 | GLM-4.5-Air-Base → 106B (12B active) | SFT → RL | weights✓ post-train data✓ RL envs✓ configs✓ ckpt△ | R3 | [paper](https://arxiv.org/pdf/2512.16144) · [code](https://github.com/PrimeIntellect-ai/prime-rl) · [weights](https://huggingface.co/PrimeIntellect) |
 | Tülu 3 | Ai2 · 2024-11 | Llama 3.1 Base → 8B,70B,405B | SFT → DPO → RLVR | weights✓ post-train data✓ RL envs△ configs✓ ckpt△ | R3 | [paper](https://arxiv.org/abs/2411.15124) · [code](https://github.com/allenai/open-instruct) · [weights](https://huggingface.co/allenai) |
 | MolmoWeb 2 | Ai2 · 2026-12 | Qwen3.5 → 4B,9B,27B | SFT → GRPO | weights✓ post-train data✓ RL envs△ configs? ckpt△ | R2 | [paper](https://allenai.org/papers/molmoweb2) · [code](https://github.com/allenai/molmoweb) · [weights](https://huggingface.co/allenai/molmoweb2_27B) |
+| Jiwawa1.2-3B | ITP-CAS et al. · 2026-12 | Qwen/Qwen3.5-4B → 3.01B | Compress → SFT → RFT | weights✓ post-train data✓ RL envs✗ configs✓ ckpt✓ | R2 | [paper](https://huggingface.co/spaces/Jiwawa/Jiwawa1.2-Blog) · [weights](https://huggingface.co/Jiwawa/Jiwawa1.2-3B) |
 | Rufus-Air | Amazon · 2026-09 | GLM-4.5-Air-Base → 106B (12B active) | SFT → Reasoning RL → Coding RL → IF RL → General Agent → Coding Agent → Search Agent → RLHF | weights? post-train data△ RL envs△ configs✓ ckpt✗ | R1 | [paper](https://arxiv.org/abs/2609.29421v1) |
 
 
