@@ -3,7 +3,7 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Recipes](https://img.shields.io/badge/recipes-18-informational)](data/recipes.yaml)
+[![Recipes](https://img.shields.io/badge/recipes-20-informational)](data/recipes.yaml)
 
 > 只收「**开放且可复现**」的大模型训练配方：数据配比、训练配置、代码与算力预算——而不是榜单名次。
 >
@@ -84,9 +84,11 @@
 | 名称 | 机构 / 时间 | 规模 | 阶段 | 开放项 | 等级 | 论文 / 代码 |
 |---|---|---|---|---|---|---|
 | FM-Pochi-32B | Fields Model Initiative · 2026-12 | allenai/Olmo-3.1-32B-Think → 32B | SFT → 蒸馏 → OPD | 权重✓ 微调数据△ RL环境✗ 配置✓ ckpt✓ | R3 | [论文](https://arxiv.org/abs/2612.17241) · [代码](https://github.com/fieldsmodelorg/AIMO-Proof-Pilot) · [权重](https://huggingface.co/fieldsmodelorg/FM-Pochi-32B-IMO26) |
+| SmolSwarm-9B | Hugging Face · 2026-12 | Qwen/Qwen3.5-9B → 9B | 蒸馏 | 权重✓ 微调数据✓ RL环境✗ 配置✓ ckpt✗ | R3 | [论文](https://huggingface.co/blog/smolswarm) · [代码](https://github.com/huggingface/smol-swarm) · [权重](https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B) |
 | INTELLECT-3 | Prime Intellect · 2025-11 | GLM-4.5-Air-Base → 106B（激活 12B） | SFT → RL | 权重✓ 微调数据✓ RL环境✓ 配置✓ ckpt△ | R3 | [论文](https://arxiv.org/pdf/2512.16144) · [代码](https://github.com/PrimeIntellect-ai/prime-rl) · [权重](https://huggingface.co/PrimeIntellect) |
 | Tülu 3 | Ai2 · 2024-11 | Llama 3.1 Base → 8B,70B,405B | SFT → DPO → RLVR | 权重✓ 微调数据✓ RL环境△ 配置✓ ckpt△ | R3 | [论文](https://arxiv.org/abs/2411.15124) · [代码](https://github.com/allenai/open-instruct) · [权重](https://huggingface.co/allenai) |
 | MolmoWeb 2 | Ai2 · 2026-12 | Qwen3.5 → 4B,9B,27B | SFT → GRPO | 权重✓ 微调数据✓ RL环境△ 配置? ckpt△ | R2 | [论文](https://allenai.org/papers/molmoweb2) · [代码](https://github.com/allenai/molmoweb) · [权重](https://huggingface.co/allenai/molmoweb2_27B) |
+| Jiwawa1.2-3B | 中科院理论物理所 等 · 2026-12 | Qwen/Qwen3.5-4B → 3.01B | 压缩 → SFT → RFT | 权重✓ 微调数据✓ RL环境✗ 配置✓ ckpt✓ | R2 | [论文](https://huggingface.co/spaces/Jiwawa/Jiwawa1.2-Blog) · [权重](https://huggingface.co/Jiwawa/Jiwawa1.2-3B) |
 | Rufus-Air | Amazon · 2026-09 | GLM-4.5-Air-Base → 106B（激活 12B） | SFT → 推理 RL → 代码 RL → IF RL → 通用 Agent → 代码 Agent → 搜索 Agent → RLHF | 权重? 微调数据△ RL环境△ 配置✓ ckpt✗ | R1 | [论文](https://arxiv.org/abs/2609.29421v1) |
 
 
