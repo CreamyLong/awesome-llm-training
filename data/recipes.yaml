@@ -329,7 +329,7 @@
 - id: intellect-3
   name: INTELLECT-3
   org: Prime Intellect
-  date: 僥2025-11
+  date: 2025-11
   type: [posttrain, rl]
   base: GLM-4.5-Air-Base
   params: 106B
@@ -358,3 +358,405 @@
     repo: https://github.com/PrimeIntellect-ai/prime-rl
     hf: https://huggingface.co/PrimeIntellect
   note: RL 环境最全的一份：prime-rl + verifiers + Environments Hub 全部公开，可当 Agent RL 的参考实现。
+
+- id: rufus-air
+  name: Rufus-Air
+  org: Amazon
+  date: 2026-09
+  type: [posttrain, rl]
+  base: GLM-4.5-Air-Base
+  params: 106B
+  active_params: 12B
+  tokens: "SFT 9M 样本 / 27B loss token"
+  context: 128K
+  stages: [sft, reasoning_rl, coding_rl, if_rl, general_agent, coding_agent, search_agent, rlhf]
+  openness:
+    weights: unclear
+    pretrain_corpus: none
+    posttrain_data: partial
+    code: none
+    configs: full
+    logs: none
+    checkpoints: none
+    rl_envs: partial
+    eval: partial
+  license:
+    weights: 未声明
+    data: 各上游公开数据集许可
+    code: 未声明
+  compute: "SFT 64 节点；RL 8–32 节点；沙箱约 1 万美元/月；搜索按调用计费"
+  grade: R1
+  links:
+    paper: https://arxiv.org/abs/2609.29421v1
+    repo: ""
+    hf: ""
+  note: 八阶段串行，最有价值的是"按奖励可靠性排序"与难度过滤两条原则；权重与官方代码均未见，社区有两个非官方实现（rufus-air-playground、rufus-lab）。
+
+- id: minimind
+  name: MiniMind
+  org: 独立开发者（jingyaogong）
+  org_en: Independent (jingyaogong)
+  date: 2024-07
+  type: [pretrain, posttrain, rl]
+  base: from_scratch
+  params: 64M,198M
+  active_params: 64M
+  tokens: 未披露
+  tokens_en: undisclosed
+  context: 32K
+  stages: [pretrain, sft, lora, dpo, ppo, grpo, cispo, agentic_rl, distill]
+  openness:
+    weights: partial
+    pretrain_corpus: partial
+    posttrain_data: full
+    code: full
+    configs: full
+    logs: partial
+    checkpoints: partial
+    rl_envs: partial
+    eval: partial
+  license:
+    weights: Apache-2.0
+    data: Apache-2.0
+    code: Apache-2.0
+  compute: "单卡 3090：SFT 1 epoch ≈ 2 小时，租金约 3 元；预训练时长未给精确值"
+  grade: R3
+  links:
+    paper: ""
+    repo: https://github.com/jingyaogong/minimind
+    hf: ""
+  note: 教学向全链路：tokenizer 训练到 Pretrain/SFT/LoRA/DPO/PPO/GRPO/CISPO/Agentic RL/蒸馏全部原生 PyTorch 实现，单卡可跑通；但无技术报告、权重非全阶段长期维护、预训练语料是整理后的 jsonl 而非原始清洗管线。
+
+- id: tulu-3
+  name: Tülu 3
+  org: Ai2
+  date: 2024-11
+  type: [posttrain, rl]
+  base: Llama 3.1 Base
+  params: 8B,70B,405B
+  tokens: 未披露
+  context: 未披露
+  stages: [sft, dpo, rlvr]
+  openness:
+    weights: full
+    pretrain_corpus: none
+    posttrain_data: full
+    code: full
+    configs: full
+    logs: partial
+    checkpoints: partial
+    rl_envs: partial
+    eval: full
+  license:
+    weights: 随 Llama 许可
+    data: ODC-BY-1.0
+    code: Apache-2.0
+  compute: 未披露
+  grade: R3
+  links:
+    paper: https://arxiv.org/abs/2411.15124
+    repo: https://github.com/allenai/open-instruct
+    hf: https://huggingface.co/allenai
+  note: 首个把后训练数据（SFT 混合、偏好对）与 RLVR 配方一起开的工作，open-instruct 至今是后训练默认框架之一。
+
+- id: olmicro
+  name: Olmicro 275M–2.7B
+  org: Ai2
+  date: 2026-11
+  type: [pretrain]
+  base: from_scratch
+  params: 275M,450M,810M,1.4B,2.7B
+  tokens: 423B–5.07T,5.27T
+  tokens_en: 423B–5.07T (+200B mid/long-ctx)
+  context: 64K
+  stages: [pretrain, midtrain, longctx]
+  openness:
+    weights: full
+    pretrain_corpus: partial
+    posttrain_data: none
+    code: full
+    configs: full
+    logs: none
+    checkpoints: full
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: ODC-BY-1.0
+    code: Apache-2.0
+  compute: "275M：1×8×B300 约 1 天；2.7B：16×8×B300 约 1 周"
+  grade: R3
+  links:
+    paper: https://allenai.org/papers/olmicro
+    repo: https://github.com/allenai/olmicro
+    hf: https://huggingface.co/allenai/olmicro-2.7b-base
+  note: 1707 个每 1000 步 ckpt 含优化器状态与数据顺序；长上下文语料仍在补齐，810M/1.4B 中期数据有 0.18% 不一致。
+
+- id: prelude-9b
+  name: Prelude 9B
+  org: OpenEuroLLM
+  org_en: OpenEuroLLM consortium
+  date: 2026-12
+  type: [pretrain]
+  base: from_scratch
+  params: 9B
+  tokens: 9.79T
+  context: 256K
+  stages: [pretrain, anneal, longctx]
+  openness:
+    weights: full
+    pretrain_corpus: partial
+    posttrain_data: none
+    code: full
+    configs: full
+    logs: full
+    checkpoints: full
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: 逐数据集（DCLM / Nemotron-CC / FinePDFs / HPLT 3.0 等）
+    code: Apache-2.0
+  compute: "Leonardo（CINECA）1,024×GPU，约 10T token；时长未披露"
+  grade: R3
+  links:
+    paper: https://openeurollm.eu/blog/prelude-announcement
+    repo: https://github.com/OpenEuroLLM/oellm-autoexp
+    hf: https://huggingface.co/openeurollm/prelude-base
+  note: 36 层 Qwen3 架构、自训 256K 分词器；500+ ckpt 与 W&B 日志全开；退火数据仍在打包，instruct 未发。
+
+- id: molmoweb-2
+  name: MolmoWeb 2
+  org: Ai2
+  date: 2026-12
+  type: [posttrain, rl]
+  base: Qwen3.5
+  params: 4B,9B,27B
+  tokens: 未披露
+  context: 未披露
+  stages: [sft, grpo]
+  openness:
+    weights: full
+    pretrain_corpus: none
+    posttrain_data: full
+    code: full
+    configs: unclear
+    logs: none
+    checkpoints: partial
+    rl_envs: partial
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: Apache-2.0
+    code: Apache-2.0
+  compute: "32×GB300，约 83 小时（SFT 38h + 5h，异步 GRPO 40h）"
+  grade: R2
+  links:
+    paper: https://allenai.org/papers/molmoweb2
+    repo: https://github.com/allenai/molmoweb
+    hf: https://huggingface.co/allenai/molmoweb2_27B
+  note: 两段 SFT + 真实网站异步 GRPO；约 1% 拒答样本即把拒答率从 61.9% 拉到 95.5%，RL 后未回退。
+
+- id: fm-pochi-32b
+  name: FM-Pochi-32B
+  org: Fields Model Initiative
+  org_en: Fields Model Initiative
+  date: 2026-12
+  type: [posttrain]
+  base: allenai/Olmo-3.1-32B-Think
+  params: 32B
+  tokens: SFT 22.3B（packed）+ 蒸馏/OPD
+  tokens_en: 22.3B SFT + distill/OPD
+  context: 256K
+  stages: [sft, distill, opd]
+  openness:
+    weights: full
+    pretrain_corpus: none
+    posttrain_data: partial
+    code: full
+    configs: full
+    logs: none
+    checkpoints: full
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: 公开镜像，逐集未标注
+    code: 未声明
+  compute: "SFT/蒸馏未披露；OPD v2 用 64×B200（8 节点×8 卡）"
+  grade: R3
+  links:
+    paper: https://arxiv.org/abs/2612.17241
+    repo: https://github.com/fieldsmodelorg/AIMO-Proof-Pilot
+    hf: https://huggingface.co/fieldsmodelorg/FM-Pochi-32B-IMO26
+  note: 换 DeepSeek 分词器并加 attention sink，未打补丁直接加载会算错；OPD 异步只能统计复现。
+
+- id: jiwawa1-2-3b
+  name: Jiwawa1.2-3B
+  org: 中科院理论物理所 等
+  org_en: ITP-CAS et al.
+  date: 2026-12
+  type: [posttrain]
+  base: Qwen/Qwen3.5-4B
+  params: 3.01B
+  tokens: 41.2B
+  context: 256K
+  stages: [compress, sft, rft]
+  openness:
+    weights: full
+    pretrain_corpus: none
+    posttrain_data: full
+    code: partial
+    configs: full
+    logs: full
+    checkpoints: full
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: Apache-2.0（清单与轨迹）/ 上游各源许可
+    code: Apache-2.0
+  compute: "曙光 8000 集群约 10,800 卡时，≈¥5.4 万"
+  grade: R2
+  links:
+    paper: https://huggingface.co/spaces/Jiwawa/Jiwawa1.2-Blog
+    hf: https://huggingface.co/Jiwawa/Jiwawa1.2-3B
+  note: 张量网络替掉 18 层 FFN 压到 3.01B；训练代码未放，只给实现级 spec、7 段 ckpt 与 W&B。
+
+- id: smolswarm-9b
+  name: SmolSwarm-9B
+  org: Hugging Face
+  date: 2026-12
+  type: [posttrain]
+  base: Qwen/Qwen3.5-9B
+  params: 9B
+  tokens: 102.4M（计入损失 52.6M）
+  tokens_en: 102.4M (52.6M with loss)
+  context: 131K
+  stages: [distill]
+  openness:
+    weights: full
+    pretrain_corpus: none
+    posttrain_data: full
+    code: full
+    configs: full
+    logs: none
+    checkpoints: none
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: Apache-2.0
+    code: Apache-2.0
+  compute: "1×B300，约 13 小时"
+  grade: R3
+  links:
+    paper: https://huggingface.co/blog/smolswarm
+    repo: https://github.com/huggingface/smol-swarm
+    hf: https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B
+  note: 4,119 条自采样协作轨迹做自蒸馏；4 agent 追平 16 个基座 agent，输出 token 少 4.8×。
+
+- id: tucano-3
+  name: Tucano 3
+  org: 波恩大学 Polyglot
+  org_en: Polyglot (Univ. Bonn)
+  date: 2026-12
+  type: [pretrain, posttrain]
+  base: Qwen3-0.6B/1.7B/4B-Base, Qwen3.6-35B-A3B
+  params: 0.49B,1.5B,3.77B,33.85B
+  active_params: 2.65B
+  tokens: 115.7B,115.7B,115.7B,136.4B（连续预训练）+ 8.5B SFT
+  tokens_en: 115.7B,115.7B,115.7B,136.4B CPT + 8.5B SFT
+  context: 32K,32K,32K,131K
+  stages: [midtrain, longctx, sft, apo]
+  openness:
+    weights: full
+    pretrain_corpus: partial
+    posttrain_data: full
+    code: full
+    configs: full
+    logs: full
+    checkpoints: none
+    rl_envs: none
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: Apache-2.0（GigaVerbo 系），其余随上游
+    code: Apache-2.0
+  compute: "Jülich JUPITER Booster（GH200）；35B-A3B 连续预训练 25.2h + 扩上下文 8.0h，耗电 4,863 kWh"
+  grade: R3
+  links:
+    paper: https://huggingface.co/Polygl0t/Tucano3-35B-A3B-Base
+    repo: https://github.com/Polygl0t/llm-foundry
+    hf: https://huggingface.co/collections/Polygl0t/tucano-3-base
+  note: 换葡语分词器后继续预训练；逐步日志、specs 与能耗开在 logs/，中间 ckpt 未放。
+
+- id: intellect-4
+  name: INTELLECT-4
+  org: Prime Intellect
+  org_en: Prime Intellect
+  date: 2026-12
+  type: [posttrain, rl]
+  base: deepseek-ai/DeepSeek-V4-Flash-Base
+  params: 284B
+  active_params: 13B
+  tokens: SFT 136B + RL rollout 0.6T
+  tokens_en: 136B SFT + 0.6T RL rollouts
+  context: 1M
+  stages: [sft, rl, agentic_rl]
+  openness:
+    weights: full
+    pretrain_corpus: none
+    posttrain_data: none
+    code: full
+    configs: partial
+    logs: none
+    checkpoints: none
+    rl_envs: partial
+    eval: full
+  license:
+    weights: MIT
+    data: 未放
+    code: Apache-2.0
+  compute: "456×B200，RL 1,130 步 / 9.5 天；SFT 未披露"
+  grade: R2
+  links:
+    paper: https://arxiv.org/abs/2612.35428
+    repo: https://github.com/PrimeIntellect-ai/prime-rl
+    hf: https://huggingface.co/PrimeIntellect/INTELLECT-4
+  note: 只开后训练栈不开数据；284B 激活 13B，RLM 原生，1M 上下文。
+
+- id: hydra-1-flash
+  name: Hydra 1 Flash
+  org: Perplexity
+  org_en: Perplexity
+  date: 2026-12
+  type: [posttrain, rl]
+  base: zai-org/GLM-5.3-Flash
+  params: 321B
+  active_params: 8/288 experts
+  tokens: 约 212B（纯 RL，无 SFT）
+  tokens_en: ~212B (pure RL, no SFT)
+  context: 未披露
+  stages: [rl, cispo, agentic_rl]
+  openness:
+    weights: full
+    pretrain_corpus: none
+    posttrain_data: none
+    code: partial
+    configs: none
+    logs: none
+    checkpoints: none
+    rl_envs: partial
+    eval: partial
+  license:
+    weights: MIT
+    data: 未放
+    code: Apache-2.0（推理 harness）
+  compute: "1,000×GB300，约 5 天，12,000 个沙箱"
+  grade: R2
+  links:
+    paper: https://arxiv.org/abs/2612.35149
+    repo: https://github.com/perplexityai/hydra
+    hf: https://huggingface.co/perplexity-ai/hydra-1-flash
+  note: 纯 RL 不打 SFT；CISPO 保留全 token 梯度，只开推理 harness 与报告。
