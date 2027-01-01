@@ -1,20 +1,12 @@
 # Awesome LLM Training Recipes
 
-
-
 ![Awesome](https://awesome.re/badge.svg)
-
-
 
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
 
-
-
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
-
-
-![Recipes](https://img.shields.io/badge/recipes-23-informational)
+![Recipes](https://img.shields.io/badge/recipes-24-informational)
 
 > **Open and reproducible**
 >
@@ -24,8 +16,6 @@
 **English** · [简体中文](README.zh-CN.md)
 
 ## Contents
-
-
 
 * [What Counts as a Recipe](#what-counts-as-a-recipe)
 
@@ -47,8 +37,6 @@
 
 A recipe is made of six deliverables. Miss one and the entry gets downgraded.
 
-
-
 | # | Deliverable                                                                          | What breaks without it                                          |
 | - | ------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
 | 1 | Starting checkpoint, or a `from scratch` claim plus architecture                     | You cannot tell where the experiment begins                     |
@@ -61,8 +49,6 @@ A recipe is made of six deliverables. Miss one and the entry gets downgraded.
 **Item 6 is the one most often skipped, and it decides everything.** A report that says "we trained on 25T tokens" without GPUs and wall-clock is marketing, not a recipe.
 
 ## Grading: R0–R4
-
-
 
 | Grade  | Meaning                                                                                         | Typical examples                                        |
 | ------ | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
@@ -77,8 +63,6 @@ This list only includes **R2 and above**. R0/R1 material is attached as a note u
 ## Pretraining, End-to-End
 
 Covers corpus → cleaning & dedup → mixture → training engine → midtraining & long context.
-
-
 
 | Name | Org / Date | Scale | Data | Openness | Grade | Paper / Code |
 |---|---|---|---|---|---|---|
@@ -96,15 +80,9 @@ Covers corpus → cleaning & dedup → mixture → training engine → midtraini
 | Nex N3-266B-Base | Shanghai Innovation Institute (SII) · 2026-12 | 265.4B (13.8B active) | 15.4T,15.8T | weights? corpus? code? configs△ ckpt✗ | R2 | [code](https://github.com/sii-nex/Nex-N3-266B-Base) |
 | DCLM-7B | DataComp-LM · 2024-06 | 7B | 2.6T | weights✓ corpus✓ code✓ configs✓ ckpt✗ | R2 | [paper](https://arxiv.org/abs/2406.11794) · [code](https://github.com/mlfoundations/dclm) · [weights](https://huggingface.co/mlfoundations) |
 
-
-
-
-
 ## Post-Training & RL
 
 Covers SFT → preference optimization → RLVR → agentic RL. The base model may be someone else's (GLM-4.5-Air, Qwen3.5), but the **stage design, data, rewards and environments** must be public.
-
-
 
 | Name | Org / Date | Scale | Stages | Openness | Grade | Paper / Code |
 |---|---|---|---|---|---|---|
@@ -117,17 +95,12 @@ Covers SFT → preference optimization → RLVR → agentic RL. The base model m
 | Jiwawa1.2-3B | ITP-CAS et al. · 2026-12 | Qwen/Qwen3.5-4B → 3.01B | Compress → SFT → RFT | weights✓ post-train data✓ RL envs✗ configs✓ ckpt✓ | R2 | [paper](https://huggingface.co/spaces/Jiwawa/Jiwawa1.2-Blog) · [weights](https://huggingface.co/Jiwawa/Jiwawa1.2-3B) |
 | INTELLECT-4 | Prime Intellect · 2026-12 | deepseek-ai/DeepSeek-V4-Flash-Base → 284B (13B active) | SFT → RL → Agentic RL | weights✓ post-train data✗ RL envs△ configs△ ckpt✗ | R2 | [paper](https://arxiv.org/abs/2612.35428) · [code](https://github.com/PrimeIntellect-ai/prime-rl) · [weights](https://huggingface.co/PrimeIntellect/INTELLECT-4) |
 | Hydra 1 Flash | Perplexity · 2026-12 | zai-org/GLM-5.3-Flash → 321B (8/288 experts active) | RL → CISPO → Agentic RL | weights✓ post-train data✗ RL envs△ configs✗ ckpt✗ | R2 | [paper](https://arxiv.org/abs/2612.35149) · [code](https://github.com/perplexityai/hydra) · [weights](https://huggingface.co/perplexity-ai/hydra-1-flash) |
+| LLM-jp-4.2-8B Thinking | NII LLMC (Japan) · 2026-12 | llm-jp/llm-jp-4-8b-base → 8.59B | SFT → DPO → RLVR → MOPD | weights✓ post-train data✓ RL envs△ configs△ ckpt✗ | R2 | [paper](https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/) · [code](https://github.com/llm-jp/llm-jp-4-cookbook) · [weights](https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking) |
 | Rufus-Air | Amazon · 2026-09 | GLM-4.5-Air-Base → 106B (12B active) | SFT → Reasoning RL → Coding RL → IF RL → General Agent → Coding Agent → Search Agent → RLHF | weights? post-train data△ RL envs△ configs✓ ckpt✗ | R1 | [paper](https://arxiv.org/abs/2609.29421v1) |
-
-
-
-
 
 ## Toolbox
 
 A recipe is assembled from these parts; they are listed separately, tagged with the stage they belong to.
-
-
 
 | Stage                 | Projects                                                                                   | Note                                                                             |
 | --------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
@@ -140,8 +113,6 @@ A recipe is assembled from these parts; they are listed separately, tagged with 
 
 ## Pitfalls
 
-
-
 * **"Fully open" has a range.** NVIDIA releases major portions of the corpus plus the full recipe, but only \~10–15 of 37 RL datasets. Do not estimate training cost from the press release.
 
 * **Same work, different numbers.** Nex N3 is 265.4B/13.8B officially but 266B/13B in the press; pretraining tokens appear as both 15.4T+0.4T and 15.8T. Cite the source.
@@ -153,8 +124,6 @@ A recipe is assembled from these parts; they are listed separately, tagged with 
 ## Contributing
 
 Contributions are welcome — one entry per PR, with evidence links.
-
-
 
 ```
 pip3 install pyyaml
