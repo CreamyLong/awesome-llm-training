@@ -3,7 +3,7 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Recipes](https://img.shields.io/badge/recipes-23-informational)](data/recipes.yaml)
+[![Recipes](https://img.shields.io/badge/recipes-24-informational)](data/recipes.yaml)
 
 > 只收「**开放且可复现**」的大模型训练配方：数据配比、训练配置、代码与算力预算——而不是榜单名次。
 >
@@ -69,14 +69,6 @@
 | Nex N3-266B-Base | 上海创智学院（SII） · 2026-12 | 265.4B（激活 13.8B） | 15.4T,15.8T | 权重? 语料? 代码? 配置△ ckpt✗ | R2 | [代码](https://github.com/sii-nex/Nex-N3-266B-Base) |
 | DCLM-7B | DataComp-LM · 2024-06 | 7B | 2.6T | 权重✓ 语料✓ 代码✓ 配置✓ ckpt✗ | R2 | [论文](https://arxiv.org/abs/2406.11794) · [代码](https://github.com/mlfoundations/dclm) · [权重](https://huggingface.co/mlfoundations) |
 
-
-
-
-
-
-
-
-
 ## 后训练与 RL
 
 覆盖 ⑥ SFT → 偏好优化 → RLVR → Agent RL。基座可以是别人的（GLM-4.5-Air、Qwen3.5），但**阶段设计、数据、奖励与环境**必须公开。
@@ -92,15 +84,8 @@
 | Jiwawa1.2-3B | 中科院理论物理所 等 · 2026-12 | Qwen/Qwen3.5-4B → 3.01B | 压缩 → SFT → RFT | 权重✓ 微调数据✓ RL环境✗ 配置✓ ckpt✓ | R2 | [论文](https://huggingface.co/spaces/Jiwawa/Jiwawa1.2-Blog) · [权重](https://huggingface.co/Jiwawa/Jiwawa1.2-3B) |
 | INTELLECT-4 | Prime Intellect · 2026-12 | deepseek-ai/DeepSeek-V4-Flash-Base → 284B（激活 13B） | SFT → RL → Agentic RL | 权重✓ 微调数据✗ RL环境△ 配置△ ckpt✗ | R2 | [论文](https://arxiv.org/abs/2612.35428) · [代码](https://github.com/PrimeIntellect-ai/prime-rl) · [权重](https://huggingface.co/PrimeIntellect/INTELLECT-4) |
 | Hydra 1 Flash | Perplexity · 2026-12 | zai-org/GLM-5.3-Flash → 321B（激活 8/288 experts） | RL → CISPO → Agentic RL | 权重✓ 微调数据✗ RL环境△ 配置✗ ckpt✗ | R2 | [论文](https://arxiv.org/abs/2612.35149) · [代码](https://github.com/perplexityai/hydra) · [权重](https://huggingface.co/perplexity-ai/hydra-1-flash) |
+| LLM-jp-4.2-8B Thinking | 日本国立情报学研究所 LLMC · 2026-12 | llm-jp/llm-jp-4-8b-base → 8.59B | SFT → DPO → RLVR → MOPD | 权重✓ 微调数据✓ RL环境△ 配置△ ckpt✗ | R2 | [论文](https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/) · [代码](https://github.com/llm-jp/llm-jp-4-cookbook) · [权重](https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking) |
 | Rufus-Air | Amazon · 2026-09 | GLM-4.5-Air-Base → 106B（激活 12B） | SFT → 推理 RL → 代码 RL → IF RL → 通用 Agent → 代码 Agent → 搜索 Agent → RLHF | 权重? 微调数据△ RL环境△ 配置✓ ckpt✗ | R1 | [论文](https://arxiv.org/abs/2609.29421v1) |
-
-
-
-
-
-
-
-
 
 ## 组件与工具箱
 
