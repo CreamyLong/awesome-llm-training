@@ -760,3 +760,37 @@
     repo: https://github.com/perplexityai/hydra
     hf: https://huggingface.co/perplexity-ai/hydra-1-flash
   note: 纯 RL 不打 SFT；CISPO 保留全 token 梯度，只开推理 harness 与报告。
+
+- id: llm-jp-4-2-8b
+  name: LLM-jp-4.2-8B Thinking
+  org: 日本国立情报学研究所 LLMC
+  org_en: NII LLMC (Japan)
+  date: 2026-12
+  type: [posttrain, rl]
+  base: llm-jp/llm-jp-4-8b-base
+  params: 8.59B
+  tokens: SFT 35.7B×3 epoch（≈107B）+ DPO + 3 路 RL 专家 + MOPD
+  tokens_en: SFT 35.7B×3 epochs (~107B) + DPO + 3 RL experts + MOPD
+  context: 65K
+  stages: [sft, dpo, rlvr, mopd]
+  openness:
+    weights: full
+    pretrain_corpus: partial
+    posttrain_data: full
+    code: partial
+    configs: partial
+    logs: none
+    checkpoints: none
+    rl_envs: partial
+    eval: full
+  license:
+    weights: Apache-2.0
+    data: 随各子集（含 Nemotron 系列）
+    code: Apache-2.0（tokenizer/评测等工具）
+  compute: "SFT 用 NeMo-Aligner（卡数未披露）；Agent 专家 AReaL 16 节点×8×H200；Math 专家 verl 异步 32 卡（24 生成 + 8 更新），单步约 10 分钟"
+  grade: R2
+  links:
+    paper: https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/
+    repo: https://github.com/llm-jp/llm-jp-4-cookbook
+    hf: https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking
+  note: 同基座只换后训练：SFT 3 epoch + DPO + 三路 RL 专家 + Task Arithmetic 合并 + MOPD；数据全开，训练脚本未放。
